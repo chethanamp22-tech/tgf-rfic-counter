@@ -9,12 +9,19 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+An 8-bit counter that increments every clock and resets to 0 when rst_n is low.
 
 ## How to test
 
-Explain how to use your project
+Hold rst_n low for a few clocks, release it, apply a clock, and the outputs uo_out[7:0] count up in binary.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+None
+
+## Pin map
+Clk is the clock, rst_n is the reset, uo_out[7:0] is the count, and the rest are unused.
+
+## Pass condition
+
+The count increments by 1 each rising edge and wraps from 255 to 0.
