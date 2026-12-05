@@ -9,19 +9,33 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-An 8-bit counter that increments every clock and resets to 0 when rst_n is low.
+The `tt_um_chethana_counter` module is an 8-bit unsigned counter. On each rising
+edge of `clk`, it increments by one unless the active-low `rst_n` input is low,
+in which case it synchronously resets to zero. The 8-bit value naturally wraps
+from 255 to 0. The count is available on `uo_out[7:0]`, with bit 0 on `uo[0]`
+and bit 7 on `uo[7]`.
 
 ## How to test
 
-Hold rst_n low for a few clocks, release it, apply a clock, and the outputs uo_out[7:0] count up in binary.
+Hold `rst_n` low through a rising clock edge and confirm the outputs are zero.
+Release reset and check that `uo_out[7:0]` increments by one on each rising
+edge, including the transition from `8'hff` to `8'h00`. Assert reset again
+while the counter is nonzero and confirm it returns to zero on the next rising
+edge. The UI and UIO inputs are unused; `uio_out` and `uio_oe` remain zero.
 
 ## External hardware
 
 None
 
 ## Pin map
-Clk is the clock, rst_n is the reset, uo_out[7:0] is the count, and the rest are unused.
+
+- `clk`: clock input
+- `rst_n`: active-low synchronous reset
+- `uo[0]`–`uo[7]`: count bits 0–7 (`uo[7:0]`)
+- `ui[0]`–`ui[7]` and `uio[0]`–`uio[7]`: unused
 
 ## Pass condition
 
-The count increments by 1 each rising edge and wraps from 255 to 0.
+The hardware test passes when reset clears the count on a rising edge, each
+subsequent rising edge increments it by one, the count wraps from 255 to 0, and
+the bidirectional output pins remain disabled and low.
